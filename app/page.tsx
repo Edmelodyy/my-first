@@ -1,16 +1,22 @@
+
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main>
-      <h1>Hello, my name is Edmelonie Nava</h1>
+    <main className="p-16 max-w-3xl mx-auto">
+      <h1 className="text-3xl font-bold mb-4">
+        Hello, my name is Edmelonie Nava
+      </h1>
 
-      <p>
-        I am a student learning programming.
-        I enjoy learning how to create websites.
+      <p className="mb-4">
+        I am a student learning web development.
+        I enjoy learning how to create websites using Next.js.
       </p>
 
-      <Link href="/projects">
+      <Link
+        href="/projects"
+        className="text-blue-600 underline"
+      >
         See my projects
       </Link>
     </main>
