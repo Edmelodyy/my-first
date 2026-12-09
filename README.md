@@ -69,3 +69,18 @@ It must start with "use client" because error handling
 uses client-side features such as buttons, event handlers,
 and interactive functions.
 
+
+# Activity: Next.js Server and Client Components
+
+## 1. Which of your files are Client Components, and why?
+
+The project-search.tsx and favorite-button.tsx are Client Components. They need client-side interaction because users can search for projects and click the Favorite button.
+
+## 2. Why is your /projects page not a Client Component?
+
+The /projects page is a Server Component because it gets the project data from the server and displays the list. It does not need client-side interaction.
+
+## 3. How does the list get from the server page to the search box?
+
+The /projects page passes the project list to the ProjectSearch component through props. The search component receives the data and uses it to filter projects when the user types.
+

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
@@ -11,36 +10,36 @@ type Props = {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
 
-  // Demo error: intentionally trigger the error screen.
   if (slug === "broken") {
-    throw new Error("Something went wrong while loading this project.");
+    throw new Error("Something went wrong with this project.");
   }
 
-  const project = projects.find(
-    (item) => item.slug === slug
-  );
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  // Demo delay: wait 2 seconds to show loading.tsx.
   await new Promise((resolve) => setTimeout(resolve, 2000));
 
   return (
-    <main>
-      <h1>{project.name}</h1>
+    <main className="p-8 bg-white text-black">
+      <h1 className="mb-4 text-3xl font-bold">
+        {project.name}
+      </h1>
 
-      <p>{project.description}</p>
+      <p className="mb-6">
+        {project.description}
+      </p>
 
       <FavoriteButton />
 
-      <br />
-      <br />
-
-      <Link href="/projects">
-        ← Back to Projects
-      </Link>
+      <div className="mt-6">
+        <Link href="/projects" className="text-blue-500 underline">
+          Back to Projects
+        </Link>
+      </div>
     </main>
   );
 }
+

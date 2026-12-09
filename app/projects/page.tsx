@@ -1,26 +1,18 @@
-
-import Link from "next/link";
 import { projects } from "@/lib/projects";
+import ProjectSearch from "./project-search";
+
+export const metadata = {
+  title: "Projects | Edmelonie Nava",
+};
 
 export default function ProjectsPage() {
   return (
-    <main>
-      <h1>My Projects</h1>
-      <p>Explore my personal and academic projects.</p>
+    <main className="p-8">
+      <h1 className="text-3xl font-bold mb-6">
+        Projects
+      </h1>
 
-      {projects.map((project) => (
-        <div key={project.slug}>
-          <h2>{project.name}</h2>
-          <p>{project.description}</p>
-
-          <Link href={`/projects/${project.slug}`}>
-            View Project →
-          </Link>
-          <hr />
-        </div>
-      ))}
-
-      <Link href="/">Back to Home</Link>
+      <ProjectSearch projects={projects} />
     </main>
   );
 }
